@@ -396,6 +396,8 @@ function openPark(parkId) {
     }
   }
 
+  renderParkExtras(parkId);
+
   overviewLayerGroup.clearLayers();
   parkLayerGroup.clearLayers();
 
@@ -828,6 +830,133 @@ function renderStrategyModal() {
   if (open1) open1.addEventListener('click', openModal);
   if (open2) open2.addEventListener('click', openModal);
   closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.add('hidden');
+  });
+})();
+
+function getExcelTypeClass(typeText) {
+  if (typeText.includes('쇼') || typeText.includes('체험')) return 'show';
+  if (typeText.includes('라이드') || typeText.includes('오픈런')) return 'ride';
+  if (typeText.includes('식사')) return 'food';
+  return '';
+}
+
+function renderParkExtras(parkId) {
+  const timetableBox = document.getElementById('park-timetable-box');
+  const closureBanner = document.getElementById('park-closure-banner');
+  const timetableContent = document.getElementById('park-timetable-content');
+  const foodBox = document.getElementById('park-food-box');
+  const foodContent = document.getElementById('park-food-content');
+
+  const extra = typeof PARK_EXTRAS !== 'undefined' ? PARK_EXTRAS[parkId] : null;
+  if (!extra) {
+    if (timetableBox) timetableBox.classList.add('hidden');
+    if (foodBox) foodBox.classList.add('hidden');
+    return;
+  }
+
+  if (timetableBox && timetableContent && closureBanner) {
+    closureBanner.innerHTML = extra.closures
+      ? `<div class="closure-alert">📅 방문 예정: <strong>${extra.visitDate}</strong> · 🚨 ${extra.closures}</div>`
+      : '';
+    const rowsHtml = extra.timetable
+      .map(
+        (row) => `
+        <tr>
+          <td class="excel-time">${row.time}</td>
+          <td><span class="excel-type-badge ${getExcelTypeClass(row.type)}">${row.type}</span></td>
+          <td>${row.activity}</td>
+        </tr>`
+      )
+      .join('');
+    timetableContent.innerHTML = `
+      <div class="excel-table-wrap">
+        <table class="excel-table">
+          <thead>
+            <tr><th>시간</th><th>구분</th><th>일정 · 필수 쇼 · 공략</th></tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+    timetableBox.classList.remove('hidden');
+  }
+
+  if (foodBox && foodContent) {
+    const foodCards = extra.foods
+      .map(
+        (f) => `
+        <div class="food-card">
+          <div class="food-card-top">
+            <div class="food-name">${f.name}</div>
+            <span class="excel-type-badge food">${f.price}</span>
+          </div>
+          <div class="food-meta">${f.badge} · 📍 ${f.area}</div>
+          <div class="food-desc">${f.desc}</div>
+        </div>`
+      )
+      .join('');
+    foodContent.innerHTML = `<div class="food-list">${foodCards}</div>`;
+    foodBox.classList.remove('hidden');
+  }
+}
+
+function renderScheduleModal() {
+  const body = document.getElementById('schedule-modal-body');
+  const sub = document.getElementById('schedule-modal-sub');
+  if (!body || typeof ITINERARY_SCHEDULE === 'undefined') return;
+  if (sub) sub.textContent = ITINERARY_SCHEDULE.updatedAt;
+
+  const notesHtml = ITINERARY_SCHEDULE.weatherNotes.map((n) => `<li>${n}</li>`).join('');
+  const dayRows = ITINERARY_SCHEDULE.days
+    .map(
+      (d) => `
+      <tr>
+        <td class="excel-time">${d.date}</td>
+        <td><strong>${d.park}</strong><br><span style="font-size:11px;color:#475569;">${d.hours}</span></td>
+        <td style="color:#991b1b;font-weight:600;">${d.closures}</td>
+        <td>${d.shows}</td>
+        <td>${d.strategy}</td>
+      </tr>`
+    )
+    .join('');
+
+  body.innerHTML = `
+    <div class="compare-note-box">
+      <strong>🌦️ 날씨 · 운휴 · 아울렛 핵심 체크</strong>
+      <ul>${notesHtml}</ul>
+    </div>
+    <div class="excel-table-wrap">
+      <table class="excel-table">
+        <thead>
+          <tr>
+            <th>날짜</th>
+            <th>파크 &amp; 운영시간</th>
+            <th>🚨 운휴 체크</th>
+            <th>🎭 필수 쇼 &amp; 시간</th>
+            <th>핵심 전략</th>
+          </tr>
+        </thead>
+        <tbody>${dayRows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+(function bindScheduleModalEvents() {
+  const modal = document.getElementById('schedule-modal');
+  const openBtn = document.getElementById('btn-schedule');
+  const closeBtn = document.getElementById('btn-close-schedule-modal');
+  if (!modal || !openBtn || !closeBtn) return;
+
+  openBtn.addEventListener('click', () => {
+    renderScheduleModal();
+    modal.classList.remove('hidden');
+  });
+  closeBtn.addEventListener('click', () => {
+    modal.classList.add('hidden');
+  });
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.add('hidden');
   });

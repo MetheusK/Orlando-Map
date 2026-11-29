@@ -64,6 +64,9 @@
         <button id="btn-pass-guide" class="btn-pass-guide" type="button">
           ⚡ 패스·티켓
         </button>
+        <button id="btn-schedule" class="btn-schedule" type="button">
+          📅 8일 일정표
+        </button>
       </div>
       <div class="map-floating-card" id="map-floating-info">
         <span class="dot-indicator"></span>
@@ -122,6 +125,17 @@
         <div class="strategy-box hidden" id="park-strategy-box">
           <h3>🎟️ 패스 예약 우선순위 &amp; 오픈런 전략</h3>
           <div id="park-strategy-content"></div>
+        </div>
+
+        <div class="park-extra-box hidden" id="park-timetable-box">
+          <h3>📅 시간대별 공략 시간표 &amp; 🎭 필수 쇼</h3>
+          <div id="park-closure-banner"></div>
+          <div id="park-timetable-content"></div>
+        </div>
+
+        <div class="park-extra-box hidden" id="park-food-box">
+          <h3>🍽️ 파크별 추천 먹거리 (예약 · 가격대 구분)</h3>
+          <div id="park-food-content"></div>
         </div>
 
         <div class="section-header">
@@ -186,6 +200,20 @@
         <button id="btn-close-pass-modal" class="modal-close" type="button" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body" id="pass-guide-body"></div>
+    </div>
+  </div>
+
+  <!-- 8-Day Schedule Modal -->
+  <div id="schedule-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="schedule-modal-title">📅 8일 퐁당퐁당 최종 일정표 (12/5 ~ 12/12)</h2>
+          <p class="modal-sub" id="schedule-modal-sub">운영시간 · 운휴 · 필수 쇼 · 날씨 &amp; 아울렛 정보</p>
+        </div>
+        <button id="btn-close-schedule-modal" class="modal-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="schedule-modal-body"></div>
     </div>
   </div>
 

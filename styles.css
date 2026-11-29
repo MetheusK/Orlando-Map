@@ -649,9 +649,10 @@ body {
   }
   .btn-disneybound,
   .btn-stay-compare,
-  .btn-pass-guide {
-    padding: 7px 11px;
-    font-size: 11.5px;
+  .btn-pass-guide,
+  .btn-schedule {
+    padding: 7px 10px;
+    font-size: 11px;
   }
   .map-floating-card {
     display: none;
@@ -671,7 +672,8 @@ body {
 
 .btn-disneybound,
 .btn-stay-compare,
-.btn-pass-guide {
+.btn-pass-guide,
+.btn-schedule {
   color: #fff;
   border: 2px solid #fff;
   border-radius: 999px;
@@ -710,6 +712,149 @@ body {
 .btn-pass-guide:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 24px rgba(217, 119, 6, 0.45);
+}
+
+.btn-schedule {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+}
+
+.btn-schedule:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(5, 150, 105, 0.45);
+}
+
+/* Park Timetable (Excel-style) & Food Cards */
+.park-extra-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.park-extra-box h3 {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.closure-alert {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.excel-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.excel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+  background: #fff;
+}
+
+.excel-table th {
+  background: #e2e8f0;
+  color: #0f172a;
+  font-weight: 800;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.excel-table td {
+  padding: 7px 9px;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.excel-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.excel-time {
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.excel-type-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.excel-type-badge.show {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+.excel-type-badge.ride {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.excel-type-badge.food {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.food-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.food-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+
+.food-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.food-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.food-meta {
+  font-size: 11.5px;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.food-desc {
+  font-size: 12px;
+  color: #334155;
+  line-height: 1.45;
 }
 
 .map-floating-card {
