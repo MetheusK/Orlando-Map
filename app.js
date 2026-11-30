@@ -922,6 +922,32 @@ function renderScheduleModal() {
     )
     .join('');
 
+  let shuttleHtml = '';
+  if (typeof ROSEN_SHUTTLE !== 'undefined') {
+    const depRows = ROSEN_SHUTTLE.departures
+      .map((r) => `<tr><td class="excel-time">${r.time}</td><td>${r.dest}</td></tr>`)
+      .join('');
+    const retRows = ROSEN_SHUTTLE.returns
+      .map((r) => `<tr><td class="excel-time">${r.time}</td><td>${r.dest}</td></tr>`)
+      .join('');
+    shuttleHtml = `
+      <h3 class="compare-section-title">🚌 Rosen Inn LBV 무료 셔틀 시간표</h3>
+      <div class="compare-note-box">💡 ${ROSEN_SHUTTLE.note}</div>
+      <div class="excel-table-wrap" style="margin-bottom:12px;">
+        <table class="excel-table">
+          <thead><tr><th>출발 (호텔 → 파크)</th><th>행선지</th></tr></thead>
+          <tbody>${depRows}</tbody>
+        </table>
+      </div>
+      <div class="excel-table-wrap">
+        <table class="excel-table">
+          <thead><tr><th>반환 (파크 → 호텔)</th><th>탑승 위치 (레인 번호!)</th></tr></thead>
+          <tbody>${retRows}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
   body.innerHTML = `
     <div class="compare-note-box">
       <strong>🌦️ 날씨 · 운휴 · 아울렛 핵심 체크</strong>
@@ -941,6 +967,7 @@ function renderScheduleModal() {
         <tbody>${dayRows}</tbody>
       </table>
     </div>
+    ${shuttleHtml}
   `;
 }
 

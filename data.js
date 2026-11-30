@@ -1682,7 +1682,9 @@ const PASS_GUIDE = {
     notes: [
       '무제한 익스프레스는 없으며, 3단계 패스로 나뉩니다. (방문 3일 전 현지 07:00 = 한국 21:00 오픈, 외부 숙소 기준)',
       '4일권(12/7 시작): 12/7~13 중 원하는 4일 자유 선택 (사전 파크 예약 불필요).',
-      '메모리 메이커($185): 첫 방문 최소 3일 전까지 공홈 구매.',
+      '메모리 메이커($185): 첫 방문 최소 3일 전(12/3까지) 공홈 구매.',
+      '💳 무료 실물 입장 카드: 한국 폰 Google Wallet 미지원 시 12/7(월) 첫날 매직킹덤 정문 옆 Guest Relations/매표소에서 앱 티켓+여권 보여주고 무료 실물 카드 2장 수령!',
+      '🎀 무료 축하 뱃지: 파크 정문 Guest Relations · 디즈니 샵 계산대 · 디즈니 스프링스 Guest Relations에서 무료 수령 ("Happy Birthday!", "1st Visit!", "I\'m Celebrating - Her Birthday!").',
     ],
     rows: [
       {
@@ -1826,7 +1828,7 @@ const ITINERARY_SCHEDULE = {
       hours: '08:00~22/23:00',
       closures: '티아나의 바유(~12/17) · Carousel of Progress',
       shows: '14:00 판타지 퍼레이드 · 18:45/21:00 야간 퍼레이드 · ~20:00 불꽃놀이',
-      strategy: '디즈니 4일권 시작! 파티 없는 날이라 밤까지 풀 버닝. 22시 후 컨템포러리 리조트에서 우버.',
+      strategy: '디즈니 4일권 시작! 정문 Guest Relations에서 무료 실물카드 2장 + 1st Visit/생일 뱃지 미리 수령! 22시 후 컨템포러리 리조트 우버.',
     },
     {
       date: '12/8(화)',
@@ -1906,6 +1908,7 @@ const PARK_EXTRAS = {
     visitDate: '12/7(월)',
     closures: '티아나의 바유 어드벤처 (11/2~12/17 운휴) · Carousel of Progress (장기 운휴)',
     timetable: [
+      { time: '07:45~08:00', activity: '정문 옆 Guest Relations/매표소에서 무료 실물카드 2장 수령 + 1st Visit·생축 뱃지(샵 계산대/GR) 받기!', type: '💡 팁' },
       { time: '08:00~11:30', activity: '개장 입장 → 일곱 난쟁이 광산 열차(Single Pass) + 피터팬·정글 크루즈(Jingle Cruise)', type: '🎢 라이드' },
       { time: '12:00~13:30', activity: '점심 식사 (Sleepy Hollow 와플 또는 Be Our Guest)', type: '🍽️ 식사' },
       { time: '14:00 (20분전)', activity: 'Disney Festival of Fantasy 낮 퍼레이드 (메인 스트리트)', type: '🎭 필수 쇼' },
@@ -1939,7 +1942,7 @@ const PARK_EXTRAS = {
       { time: '13:30~16:30', activity: '킹스크로스역 도착 → 다이애건 앨리 그린고트 탈출 → 본 스턴태큘러 → E.T. · 맨 인 블랙', type: '🎢/🎭' },
       { time: '15:30~16:30', activity: 'Wicked: The Experience (위키드 팝업) & Holiday Tribute Store 팝업 구경', type: '🛍️ 팝업' },
       { time: '17:00 (20분전)', activity: '유니버셜 홀리데이 퍼레이드 (메이시스 초대형 풍선 퍼레이드!)', type: '🎭 필수 쇼' },
-      { time: '18:00', activity: '킹스크로스역 → 호그와트 익스프레스 타고 아일랜드로 복귀해 성 야간 쇼 마무리', type: '💡 팁' },
+      { time: '18:00', activity: '킹스크로스역 → 호그와트 익스프레스 타고 아일랜드로 복귀해 성 야간 쇼 마무리 (※ 스튜디오 77번 레인 19:15 무료 셔틀 있음!)', type: '💡 팁' },
     ],
     foods: [
       { name: 'Leaky Cauldron (리키 콜드런)', area: '다이애건 앨리', badge: '🟢 예약 불필요 · 중가 $$', price: '1인 $18~$25', desc: '런던 마법사 펍 그대로 재현된 인테리어. 뱅어스 앤 매쉬·미니 파이와 버터맥주 추천.' },
@@ -1953,7 +1956,7 @@ const PARK_EXTRAS = {
       { time: '09:00~12:00', activity: '가디언즈 오브 갤럭시(Single Pass) + 테스트 트랙 + 모아나 물의 여정', type: '🎢 라이드' },
       { time: '12:00~14:00', activity: '라따뚜이(프랑스관) + 겨울왕국(노르웨이관) + 프랑스 빵집/홀리데이 부스 먹방', type: '🍽️ 식사' },
       { time: '17:00 / 18:45', activity: 'Candlelight Processional (미국관 — 50인조 오케스트라+합창단 크리스마스 공연!)', type: '🎭 필수 쇼' },
-      { time: '19:30~21:15', activity: '리빙 위드 더 랜드(크리스마스 야간 조명 버전) → 21:15 Luminous 호수 불꽃놀이', type: '🎭 필수 쇼' },
+      { time: '19:30~21:15', activity: '리빙 위드 더 랜드(크리스마스 야간 조명 버전) → 21:15 Luminous 호수 불꽃놀이 (※ 22:15 레인 #33 무료 복귀 셔틀!)', type: '🎭 필수 쇼' },
     ],
     foods: [
       { name: 'Les Halles (프랑스 베이커리) & 홀리데이 부스', area: '프랑스관 / 월드 쇼케이스', badge: '🟢 예약 불필요 · 저렴 $', price: '개당 $6~$14', desc: '바게트·크루아상·크렘브륄레 및 12월 한정 각국 크리스마스 마켓 음식 돌며 먹기 최고.' },
@@ -1968,7 +1971,7 @@ const PARK_EXTRAS = {
       { time: '12:30~14:30', activity: '다크 유니버스: 몬스터즈 언체인드(12/11 운휴 전날!) + 다스 스테이크하우스 점심', type: '🎢/🍽️' },
       { time: '14:30~17:00', activity: '드래곤 구역: 히컵의 윙 글라이더스 + The Untrainable Dragon 쇼(매시간) + 미드 홀', type: '🎭 필수 쇼' },
       { time: '17:00~18:30', activity: '슈퍼 닌텐도 월드: 동키콩 마인카트 매드니스 + 토드스툴 카페 구경', type: '🎢 라이드' },
-      { time: '18:30~20:00', activity: '야간 스타더스트 레이서스 + 셀레스티얼 파크 분수·조명 쇼 마무리!', type: '🎭 필수 쇼' },
+      { time: '18:30~20:00', activity: '야간 스타더스트 레이서스 + 셀레스티얼 파크 분수·조명 쇼 마무리! (※ 19:35 레인 #67 무료 복귀 셔틀 또는 우버)', type: '🎭 필수 쇼' },
     ],
     foods: [
       { name: 'Mead Hall (미드 홀 · 바이킹 연회장)', area: '드래곤 구역', badge: '🟢 예약 불필요 · 중가 $$', price: '1인 $18~$26', desc: '거대한 동굴 바이킹 연회장 분위기 자체가 압권! 베이징 포 국수 가게급 체험 가치.' },
@@ -1996,6 +1999,7 @@ const PARK_EXTRAS = {
     visitDate: '12/12(토 · 🎂 생일!)',
     closures: '주요 운휴 없음 (DINOSAUR는 2026.2 영구 종료)',
     timetable: [
+      { time: '08:00~08:30', activity: '🎂 Happy Birthday!(여자친구) + I\'m Celebrating(Her Birthday!) 뱃지 달고 입장 (정문 Guest Relations·아무 샵 계산대에서 무료 수령)', type: '🎂 생일' },
       { time: '08:30~11:30', activity: '킬리만자로 사파리(오전 동물 활발!) + 아바타 플라이트(Single Pass) + 나비 리버', type: '🎢 라이드' },
       { time: '11:30~12:30', activity: 'Satu\'li Canteen 점심 (판도라 아바타 식당)', type: '🍽️ 식사' },
       { time: '13:00~15:30', activity: '페스티벌 오브 더 라이온 킹(필수 쇼!) + 에베레스트 + 니모 뮤지컬', type: '🎭 필수 쇼' },
@@ -2007,4 +2011,27 @@ const PARK_EXTRAS = {
       { name: 'The Boathouse (디즈니 스프링스 · 생일 디너)', area: '디즈니 스프링스 호수', badge: '🔴 예약 필수 · 생일 디너 $$$', price: '1인 $50~$90', desc: '12/12 생일 저녁 1순위! 호수 위 선착장 뷰 스테이크 & 생굴. (옆 Wine Bar George도 강추)' },
     ],
   },
+};
+
+const ROSEN_SHUTTLE = {
+  note: '선착순 탑승 · 탑승 시 객실 키 제시 필수! (씨월드·코브·매직킹덤·애니멀킹덤은 미운행 → 우버 이용)',
+  departures: [
+    { time: '07:05', dest: '유니버셜 스튜디오' },
+    { time: '07:05', dest: '에픽 유니버스' },
+    { time: '09:25', dest: '할리우드 스튜디오' },
+    { time: '10:35', dest: '엡콧' },
+    { time: '11:15', dest: '유니버셜 스튜디오' },
+    { time: '11:15', dest: '에픽 유니버스' },
+    { time: '11:30', dest: '할리우드 스튜디오' },
+    { time: '17:10', dest: '디즈니 스프링스 (저녁·생일 디너 최적!)' },
+  ],
+  returns: [
+    { time: '16:15', dest: '할리우드 스튜디오 (68번 레인)' },
+    { time: '17:40', dest: '유니버셜 스튜디오 (77번 레인)' },
+    { time: '18:00', dest: '에픽 유니버스 (레인 #67)' },
+    { time: '19:15', dest: '유니버셜 스튜디오 (77번 레인 · 12/8 폐장 후 찰떡!)' },
+    { time: '19:35', dest: '에픽 유니버스 (레인 #67)' },
+    { time: '22:15', dest: '엡콧 (레인 #33 · 21:15 불꽃놀이 후 찰떡!)' },
+    { time: '23:05', dest: '디즈니 스프링스 (2번 레인)' },
+  ],
 };
