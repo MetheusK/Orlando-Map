@@ -908,6 +908,7 @@ function renderScheduleModal() {
   if (!body || typeof ITINERARY_SCHEDULE === 'undefined') return;
   if (sub) sub.textContent = ITINERARY_SCHEDULE.updatedAt;
 
+  const alarmsHtml = (ITINERARY_SCHEDULE.llAlarms || []).map((a) => `<li>${a}</li>`).join('');
   const notesHtml = ITINERARY_SCHEDULE.weatherNotes.map((n) => `<li>${n}</li>`).join('');
   const dayRows = ITINERARY_SCHEDULE.days
     .map(
@@ -915,6 +916,8 @@ function renderScheduleModal() {
       <tr>
         <td class="excel-time">${d.date}</td>
         <td><strong>${d.park}</strong><br><span style="font-size:11px;color:#475569;">${d.hours}</span></td>
+        <td style="font-size:11.5px;font-weight:700;color:#1d4ed8;">${d.wakeup || ''}</td>
+        <td style="font-size:11.5px;color:#7e22ce;font-weight:700;">${d.outfit || ''}</td>
         <td style="color:#991b1b;font-weight:600;">${d.closures}</td>
         <td>${d.shows}</td>
         <td>${d.strategy}</td>
@@ -949,8 +952,12 @@ function renderScheduleModal() {
   }
 
   body.innerHTML = `
+    <div class="compare-note-box" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;">
+      <strong>🔔 디즈니 라이트닝 레인 (3일 전 07:00) 알람 시간표</strong>
+      <ul>${alarmsHtml}</ul>
+    </div>
     <div class="compare-note-box">
-      <strong>🌦️ 날씨 · 운휴 · 아울렛 핵심 체크</strong>
+      <strong>🌦️ 날씨 · 운휴 · 코디 · 아울렛 핵심 체크</strong>
       <ul>${notesHtml}</ul>
     </div>
     <div class="excel-table-wrap">
@@ -959,6 +966,8 @@ function renderScheduleModal() {
           <tr>
             <th>날짜</th>
             <th>파크 &amp; 운영시간</th>
+            <th>⏰ 기상 · 출발</th>
+            <th>👗 오늘 코디</th>
             <th>🚨 운휴 체크</th>
             <th>🎭 필수 쇼 &amp; 시간</th>
             <th>핵심 전략</th>
