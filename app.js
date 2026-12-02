@@ -553,21 +553,27 @@ function renderDisneyboundModal() {
     const optionsHtml = set.options
       .map((opt) => {
         const cardsHtml = opt.items
-          .map(
-            (item) => `
+          .map((item) => {
+            const visualHtml = item.swatch
+              ? `<div class="swatch-box" style="background:${item.swatch};">${item.swatchLabel || item.name}</div>`
+              : `<img src="${item.img}" alt="${item.name}" referrerpolicy="no-referrer" loading="lazy" />`;
+            const linkHtml = item.url
+              ? `<a class="product-link" href="${item.url}" target="_blank" rel="noopener noreferrer">상품 보러가기 ↗</a>`
+              : '';
+            return `
           <div class="product-card">
             <div class="product-img-wrap">
-              <img src="${item.img}" alt="${item.name}" referrerpolicy="no-referrer" loading="lazy" />
+              ${visualHtml}
               <span class="product-role">${item.role}</span>
               <span class="product-store">${item.store}</span>
             </div>
             <div class="product-info">
               <div class="product-name">${item.name}</div>
               <div class="product-price">${item.price}</div>
-              <a class="product-link" href="${item.url}" target="_blank" rel="noopener noreferrer">상품 보러가기 ↗</a>
+              ${linkHtml}
             </div>
-          </div>`
-          )
+          </div>`;
+          })
           .join('');
 
         const noteHtml = opt.note

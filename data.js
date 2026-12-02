@@ -1487,6 +1487,77 @@ const DISNEYBOUND_SETS = [
       },
     ],
   },
+  {
+    id: 'httyd',
+    shortLabel: '🐉 드래곤 길들이기',
+    title: '🐉 드래곤 길들이기 (히컵 & 아스트리드 / 투슬리스 커플)',
+    parkBadge: '에픽 유니버스 · 12/10(목) 버크 섬',
+    tip: '12/10 에픽 유니버스 Isle of Berk(버크 섬) 찰떡 코디! 보유 의상+스파오/유니클로/무신사 오프라인 매칭 추천.',
+    options: [
+      {
+        label: '옵션 A · 히컵(남) & 아스트리드(여) 바이킹 바운드',
+        items: [
+          {
+            role: '남자 상의 · 히컵 아우터',
+            store: '보유/오프라인',
+            name: '다크 브라운 가죽·스웨이드 자켓 + 올리브/카키 이너 티',
+            price: '컬러 매칭',
+            swatch: 'linear-gradient(135deg, #451a03, #3f6212)',
+            swatchLabel: '다크 브라운 + 올리브 카키',
+          },
+          {
+            role: '남자 하의 · 히컵 팬츠',
+            store: '보유/오프라인',
+            name: '블랙 카고 팬츠 또는 다크 조거 팬츠 + 브라운 벨트',
+            price: '활동성 최고',
+            swatch: 'linear-gradient(135deg, #0f172a, #334155)',
+            swatchLabel: '블랙 카고 / 조거 팬츠',
+          },
+          {
+            role: '여자 상의 · 아스트리드',
+            store: '보유/오프라인',
+            name: '블루·청록 니트/티 + 브라운/아이보리 퍼 베스트(또는 무스탕)',
+            price: '보온+포인트',
+            swatch: 'linear-gradient(135deg, #0284c7, #78350f)',
+            swatchLabel: '블루 니트 + 퍼/브라운 베스트',
+          },
+          {
+            role: '여자 하의 & 헤어',
+            store: '보유/오프라인',
+            name: '블랙 스커트(속바지) 또는 블랙 팬츠 + 한쪽 땋은 머리',
+            price: '완성 포인트',
+            swatch: 'linear-gradient(135deg, #1e293b, #475569)',
+            swatchLabel: '블랙 하의 + 땋은 머리',
+          },
+        ],
+        note: {
+          title: '🛍️ 현장 소품 꿀팁',
+          text: '버크 섬(Isle of Berk) 샵에서 투슬리스 어깨 자석 인형 하나 사서 히컵 자켓 위에 얹으면 사진 완성도가 확 올라갑니다!',
+        },
+      },
+      {
+        label: '옵션 B · 초간단 투슬리스 & 라이트 퓨리 흑백 커플',
+        items: [
+          {
+            role: '남자 · 투슬리스',
+            store: '보유 의상',
+            name: '올블랙 맨투맨/니트 + 블랙 팬츠 (에픽 내 투슬리스 머리띠)',
+            price: '초간단 10초 컷',
+            swatch: 'linear-gradient(135deg, #09090b, #27272a)',
+            swatchLabel: '올블랙 (투슬리스)',
+          },
+          {
+            role: '여자 · 라이트 퓨리',
+            store: '보유 의상',
+            name: '올화이트/크림 아이보리 니트 + 화이트/베이지 팬츠',
+            price: '초간단 10초 컷',
+            swatch: 'linear-gradient(135deg, #e2e8f0, #cbd5e1)',
+            swatchLabel: '올화이트/크림 (라이트 퓨리)',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 const STAY_COMPARISON = {

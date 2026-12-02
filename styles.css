@@ -579,23 +579,30 @@ body {
 @media (max-width: 960px) {
   body {
     height: 100dvh;
+    overflow: hidden;
   }
   .topbar {
     height: auto;
-    padding: 8px 12px;
+    max-width: 100vw;
+    padding: 7px 10px;
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
   }
   .brand {
     gap: 8px;
+    min-width: 0;
   }
   .brand-badge {
     font-size: 10px;
-    padding: 4px 7px;
+    padding: 3px 6px;
+    flex-shrink: 0;
   }
   .brand h1 {
-    font-size: 14px;
+    font-size: 13.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-sub {
     display: none;
@@ -604,59 +611,118 @@ body {
     flex-wrap: nowrap;
     gap: 6px;
     width: 100%;
+    min-width: 0;
   }
   .filter-pills {
     flex: 1;
+    min-width: 0;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 5px;
-    padding-bottom: 2px;
+    padding-bottom: 1px;
   }
-  .filter-pills::-webkit-scrollbar {
+  .filter-pills::-webkit-scrollbar,
+  .floating-btn-group::-webkit-scrollbar {
     display: none;
   }
   .pill {
     white-space: nowrap;
-    padding: 5px 10px;
-    font-size: 11.5px;
+    padding: 5px 9px;
+    font-size: 11px;
     flex-shrink: 0;
   }
   .btn-secondary,
   .btn-primary {
-    padding: 5px 10px;
-    font-size: 11.5px;
+    padding: 5px 9px;
+    font-size: 11px;
     white-space: nowrap;
     flex-shrink: 0;
   }
   .workspace {
     grid-template-columns: 1fr;
-    grid-template-rows: 38dvh 1fr;
+    grid-template-rows: 35dvh 1fr;
+    min-height: 0;
+  }
+  .map-section {
+    min-height: 0;
   }
   .sidebar {
     border-left: none;
     border-top: 1px solid var(--border);
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .panel-content {
-    padding: 12px;
+    padding: 10px 12px 24px;
     gap: 10px;
   }
+  .card-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
   .floating-btn-group {
-    bottom: 10px;
-    left: 10px;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    max-width: calc(100vw - 16px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     gap: 6px;
   }
   .btn-disneybound,
   .btn-stay-compare,
   .btn-pass-guide,
   .btn-schedule {
-    padding: 7px 10px;
+    padding: 6px 10px;
     font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .map-floating-card {
     display: none;
   }
+  .modal-backdrop {
+    padding: 8px;
+  }
+  .modal-dialog {
+    max-height: 92dvh;
+    border-radius: 14px;
+  }
+  .modal-header {
+    padding: 12px 14px;
+  }
+  .modal-header h2 {
+    font-size: 15px;
+  }
+  .modal-body {
+    padding: 12px 14px;
+  }
+  .excel-table th,
+  .excel-table td {
+    padding: 6px 7px;
+    font-size: 11px;
+  }
+}
+
+.swatch-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  padding: 10px;
+  text-align: center;
 }
 
 /* Bottom-left Floating Buttons */
