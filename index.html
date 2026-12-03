@@ -51,7 +51,7 @@
     </div>
   </header>
 
-  <main class="workspace">
+  <main class="workspace" id="workspace">
     <section class="map-section">
       <div id="map"></div>
       <div class="floating-btn-group">
@@ -75,6 +75,12 @@
     </section>
 
     <aside class="sidebar" id="sidebar">
+      <div class="mobile-info-quick-bar" id="mobile-info-quick-bar">
+        <button type="button" class="btn-disneybound" data-proxy-click="btn-disneybound">👗 코디</button>
+        <button type="button" class="btn-stay-compare" data-proxy-click="btn-stay-compare">🏨 숙소</button>
+        <button type="button" class="btn-pass-guide" data-proxy-click="btn-pass-guide">⚡ 패스</button>
+        <button type="button" class="btn-schedule" data-proxy-click="btn-schedule">📅 일정표</button>
+      </div>
       <!-- Overview Mode -->
       <div id="overview-panel" class="panel-content">
         <div class="my-stay-banner" id="my-stay-banner">
@@ -145,6 +151,12 @@
       </div>
     </aside>
   </main>
+
+  <nav class="mobile-view-bar" id="mobile-view-bar" aria-label="모바일 화면 보기 전환">
+    <button type="button" class="mobile-view-btn active" data-mobile-view="split">🌓 반반 보기</button>
+    <button type="button" class="mobile-view-btn" data-mobile-view="map">🗺️ 지도 전체</button>
+    <button type="button" class="mobile-view-btn" data-mobile-view="info">📋 정보 전체</button>
+  </nav>
 
   <!-- Strategy Modal -->
   <div id="strategy-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="strategy-modal-title">

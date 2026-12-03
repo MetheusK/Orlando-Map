@@ -1003,3 +1003,45 @@ function renderScheduleModal() {
     if (e.target === modal) modal.classList.add('hidden');
   });
 })();
+
+(function initMobileViewSwitcher() {
+  const workspace = document.getElementById('workspace');
+  const viewBar = document.getElementById('mobile-view-bar');
+  const quickBar = document.getElementById('mobile-info-quick-bar');
+  if (!workspace || !viewBar) return;
+
+  const buttons = viewBar.querySelectorAll('.mobile-view-btn');
+
+  function applyMobileView(mode) {
+    workspace.classList.remove('mobile-view-map', 'mobile-view-info');
+    if (mode === 'map') workspace.classList.add('mobile-view-map');
+    if (mode === 'info') workspace.classList.add('mobile-view-info');
+
+    buttons.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.mobileView === mode);
+    });
+
+    if (mode !== 'info' && map) {
+      setTimeout(() => map.invalidateSize(), 60);
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyMobileView(btn.dataset.mobileView || 'split');
+    });
+  });
+
+  if (quickBar) {
+    quickBar.querySelectorAll('[data-proxy-click]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.proxyClick);
+        if (target) target.click();
+      });
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (map) map.invalidateSize();
+  });
+})();

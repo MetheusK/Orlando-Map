@@ -576,6 +576,11 @@ body {
   color: #0369a1;
 }
 
+.mobile-view-bar,
+.mobile-info-quick-bar {
+  display: none;
+}
+
 @media (max-width: 960px) {
   body {
     height: 100dvh;
@@ -641,19 +646,82 @@ body {
     flex-shrink: 0;
   }
   .workspace {
-    grid-template-columns: 1fr;
-    grid-template-rows: 35dvh 1fr;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     min-height: 0;
   }
   .map-section {
+    height: 36dvh;
     min-height: 0;
+    flex-shrink: 0;
   }
   .sidebar {
     border-left: none;
     border-top: 1px solid var(--border);
+    flex: 1;
     min-height: 0;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+  }
+  .workspace.mobile-view-map .map-section {
+    flex: 1;
+    height: auto;
+  }
+  .workspace.mobile-view-map .sidebar {
+    display: none;
+  }
+  .workspace.mobile-view-info .map-section {
+    display: none;
+  }
+  .workspace.mobile-view-info .sidebar {
+    flex: 1;
+    height: auto;
+    border-top: none;
+    padding-top: 0;
+  }
+  .workspace.mobile-view-info .mobile-info-quick-bar {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -16px 8px;
+  }
+  .workspace.mobile-view-info .mobile-info-quick-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-view-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+    z-index: 600;
+  }
+  .mobile-view-btn {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    border-radius: 9px;
+    padding: 7px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mobile-view-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
   }
   .panel-content {
     padding: 10px 12px 24px;
