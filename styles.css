@@ -576,6 +576,30 @@ body {
   color: #0369a1;
 }
 
+.food-tier-heading {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 7px;
+  margin: 8px 0 6px;
+}
+
+.food-tier-heading:first-child {
+  margin-top: 2px;
+}
+
+.food-tier-heading.budget {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.food-tier-heading.upscale {
+  background: #fdf2f8;
+  color: #9d174d;
+  border: 1px solid #fbcfe8;
+}
+
 .mobile-view-bar,
 .mobile-info-quick-bar {
   display: none;

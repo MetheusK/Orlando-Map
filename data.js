@@ -2026,7 +2026,8 @@ const PARK_EXTRAS = {
       { time: '18:00~19:00', activity: '스튜디오에서 호그와트 익스프레스 복귀 → 호그와트 성 크리스마스 프로젝션 쇼 감상!', type: '🎭 필수 쇼' },
     ],
     foods: [
-      { name: 'Three Broomsticks (쓰리 브룸스틱스)', area: '호그스미드', badge: '🟢 예약 불필요 · 중가 $$', price: '1인 $18~$25', desc: '해리포터 호그스미드 펍에서 피시앤칩스·로스트 치킨과 버터맥주 한 잔! (성 뷰 야외석 명당)' },
+      { name: 'Three Broomsticks (쓰리 브룸스틱스)', area: '호그스미드', badge: '🟢 예약 불필요 · 가성비/중가 $$', price: '1인 $18~$25', desc: '해리포터 호그스미드 펍에서 피시앤칩스·로스트 치킨과 버터맥주 한 잔! (성 뷰 야외석 명당)' },
+      { name: 'Mythos Restaurant (미소스)', area: '로스트 컨티넨트', badge: '🔴 예약 권장 · 파인다이닝 $$$', price: '1인 $28~$45', desc: '폭포와 동굴 조각상 내부에서 즐기는 지중해·스테이크 요리. 테마파크 레스토랑 수상 경력 명소.' },
     ],
   },
   'universal-studios': {
@@ -2071,6 +2072,7 @@ const PARK_EXTRAS = {
       { name: 'Mead Hall (미드 홀 · 바이킹 연회장)', area: '드래곤 구역', badge: '🟢 예약 불필요 · 중가 $$', price: '1인 $18~$26', desc: '거대한 동굴 바이킹 연회장 분위기 자체가 압권! 베이징 포 국수 가게급 체험 가치.' },
       { name: 'Das Stakehaus & Café L\'air de la Sirène', area: '다크유니버스 / 파리 마법부', badge: '🟢 예약 불필요 · 저렴~중가', price: '$10~$22', desc: '뱀파이어 여관 스테이크하우스 & 파리 구역 필수 디저트 "버터맥주 크레페"!' },
       { name: 'Toadstool Cafe (토드스툴 카페)', area: '슈퍼 닌텐도 월드', badge: '🟢 모바일 웨이팅 · 중가 $$', price: '1인 $16~$24', desc: '마리오 버섯 수프·테마 버거와 창밖 키노피오 요리 영상이 귀여운 테마 식당.' },
+      { name: 'Atlantic (애틀랜틱)', area: '셀레스티얼 파크', badge: '🔴 예약 권장 · 시그니처 $$$', price: '1인 $40~$70+', desc: '셀레스티얼 파크 호수 위 빅토리아풍 글래스하우스 씨푸드·스테이크 파인다이닝.' },
     ],
   },
   'hollywood-studios': {

@@ -890,20 +890,32 @@ function renderParkExtras(parkId) {
   }
 
   if (foodBox && foodContent) {
-    const foodCards = extra.foods
-      .map(
-        (f) => `
-        <div class="food-card">
-          <div class="food-card-top">
-            <div class="food-name">${f.name}</div>
-            <span class="excel-type-badge food">${f.price}</span>
-          </div>
-          <div class="food-meta">${f.badge} · 📍 ${f.area}</div>
-          <div class="food-desc">${f.desc}</div>
-        </div>`
-      )
-      .join('');
-    foodContent.innerHTML = `<div class="food-list">${foodCards}</div>`;
+    const isUpscale = (f) =>
+      f.badge.includes('$$$') || f.badge.includes('예약 필수') || f.badge.includes('예약 권장');
+    const budgetFoods = extra.foods.filter((f) => !isUpscale(f));
+    const upscaleFoods = extra.foods.filter(isUpscale);
+
+    const renderFoodCard = (f) => `
+      <div class="food-card">
+        <div class="food-card-top">
+          <div class="food-name">${f.name}</div>
+          <span class="excel-type-badge food">${f.price}</span>
+        </div>
+        <div class="food-meta">${f.badge} · 📍 ${f.area}</div>
+        <div class="food-desc">${f.desc}</div>
+      </div>`;
+
+    let html = '';
+    if (budgetFoods.length) {
+      html += `<div class="food-tier-heading budget">💚 저렴한 곳 (가성비 · 퀵서비스/간식)</div>`;
+      html += `<div class="food-list">${budgetFoods.map(renderFoodCard).join('')}</div>`;
+    }
+    if (upscaleFoods.length) {
+      html += `<div class="food-tier-heading upscale">💎 비싼 곳 (레스토랑 · 예약 권장/필수)</div>`;
+      html += `<div class="food-list">${upscaleFoods.map(renderFoodCard).join('')}</div>`;
+    }
+
+    foodContent.innerHTML = html;
     foodBox.classList.remove('hidden');
   }
 }
